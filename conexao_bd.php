@@ -1,6 +1,6 @@
 <?php
 
-$servidor = "localhost";
+$servidor = "10.23.228.39";
 $usuario = "root";
 $senha = "";
 $bd = "projeto";
