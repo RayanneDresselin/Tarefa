@@ -1,8 +1,8 @@
 <?php
 
-$servidor = "10.23.228.39";
-$usuario = "root";
-$senha = "";
+$servidor = "10.23.200.191";
+$usuario = "web";
+$senha = "web";
 $bd = "projeto";
 
 // Criando nova conexão 

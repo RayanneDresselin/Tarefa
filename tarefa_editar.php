@@ -21,7 +21,7 @@
       $responsavel="";
 
       //2ºPASSO: Construir o comando SQL
-      $sql="SEKECT * FROM tarefa WHERE id = ?";
+      $sql="SELECT * FROM tarefa WHERE id = ?";
 
       //3º PASSO: Preparar o comando SQL para ser executado na conexão
       $comando = $conexao->prepare($sql);
@@ -52,10 +52,8 @@
         $prioridade = $registro["prioridade"];
         $responsavel = $registro["responsavel"];
 
-        echo $descricao;
-        echo $responsavel;
 
-    //PROXIMA AULA: 
+    //PROXIMA AULA: colocar os valores na caixinha
     }
     ?>
     <form method="post">
@@ -65,17 +63,17 @@
                 <h2>Tarefa :: Editar</h2>
                 <div class="form-group">
                     <label>Id</label>
-                    <input type="text" class="form-control" required="" placeholder="Id da tarefa" name="txtId">
+                    <input type="text" class="form-control" required="" placeholder="Id da tarefa" name="txtId" value="<?php echo $id ?>">
                 </div>
 
                 <div class="form-group">
                     <label>Descrição</label>
-                    <input type="text" class="form-control" required="" placeholder="Descricao da tarefa" name="txtDescricao">
+                    <input type="text" class="form-control" required="" placeholder="Descricao da tarefa" name="txtDescricao" value="<?php echo $descricao ?>">
                 </div>
 
                 <div class="form-group">
                     <label>Data</label>
-                    <input type="date" class="form-control" required="" name="txtData">
+                    <input type="date" class="form-control" required="" name="txtData" value="<?php echo $data_entrega ?>">
                 </div>
 
                 <div class="form-group">
@@ -90,18 +88,18 @@
 
                 <div class="form-group">
                     <label>Responsável</label>
-                    <input type="text" class="form-control" placeholder="Responsável pela tarefa" name="txtResponsavel">
+                    <input type="text" class="form-control" placeholder="Responsável pela tarefa" name="txtResponsavel" value="<?php echo $responsavel?>">
                 </div>
 
 
                 <br>
                 <div class="form-group">
 
-                    <button type="submit" class="btn btn-primary" name="btEditar">
+                    <button formaction="tarefa_atualizar.php" type="submit" class="btn btn-primary" name="btEditar">
                         Editar
                     </button>
 
-                    <button type="submit" class="btn btn-warning" name="btExcluir">
+                    <button formaction="tarefa_excluir.php" type="submit" class="btn btn-warning" name="btExcluir">
                         Excluir
                     </button>
 
